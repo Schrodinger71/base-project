@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/entities/demo_entity.gd" id="1_entity"]
+[ext_resource type="Script" path="res://gameplay/components/health_component.gd" id="2_health"]
+
+[node name="DemoEntity" type="Node"]
+script = ExtResource("1_entity")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 100.0
+current_health = 100.0

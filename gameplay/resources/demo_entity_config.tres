@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EntityConfig" format=3]
+
+[ext_resource type="Script" path="res://gameplay/resources/entity_config.gd" id="1_entity"]
+
+[resource]
+script = ExtResource("1_entity")
+display_name = "DemoEntity"
+max_health = 100.0
+extra = {}

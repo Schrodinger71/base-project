@@ -1,0 +1,25 @@
+keys,en,ru
+BOOT_INIT,Initializing systems...,Инициализация систем...
+BOOT_LOADING,Loading start scene...,Загрузка стартовой сцены...
+BOOT_FAILED,Failed to initialize the project:,Не удалось инициализировать проект:
+DEMO_TITLE,Godot Base Project,База проекта на Godot
+DEMO_HINT,Minimal demo of the base systems. Esc — pause.,Минимальная демонстрация базовых систем. Esc — пауза.
+DEMO_OPEN_SECONDARY,Open secondary scene,Открыть вторую сцену
+DEMO_RELOAD,Reload current scene,Перезагрузить сцену
+DEMO_SAVE,Save to slot 0,Сохранить в слот 0
+DEMO_LOAD,Load from slot 0,Загрузить из слота 0
+DEMO_DAMAGE,Deal 25 damage,Нанести 25 урона
+DEMO_HEAL,Heal 25,Вылечить на 25
+DEMO_PLAY_SFX,Play SFX,Воспроизвести звук
+DEMO_TOGGLE_MUSIC,Toggle music,Переключить музыку
+DEMO_TOGGLE_LANGUAGE,Switch language,Сменить язык
+DEMO_TOGGLE_PAUSE,Toggle pause,Пауза
+DEMO_OPEN_MODAL,Open modal window,Открыть модальное окно
+DEMO_EVENT,Send Event Bus event,Отправить событие Event Bus
+DEMO_STATUS,Status,Статус
+DEMO_HEALTH,Health,Здоровье
+DEMO_EVENT_RECEIVED,Event Bus: custom event received.,Event Bus: пользовательское событие получено.
+DEMO_SECONDARY_TITLE,Secondary scene,Вторая сцена
+DEMO_BACK,Back to main demo,Назад к демо
+DEMO_MODAL_TEXT,This is a modal screen managed by UIManager.,Это модальное окно управляемое UIManager.
+DEMO_CLOSE_MODAL,Close,Закрыть

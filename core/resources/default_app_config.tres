@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AppConfig" format=3]
+
+[ext_resource type="Script" path="res://core/resources/app_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+start_scene_path = "res://scenes/development/demo_main.tscn"
+save_slot_count = 3
+default_locale = "ru"
+use_scene_transitions = true
