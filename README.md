@@ -32,6 +32,8 @@ godot --headless --path . --scene res://tests/test_runner.tscn
 
 Успешный прогон завершается строкой `TEST_SUMMARY passed=N failed=0`.
 
+На GitHub те же проверки запускает workflow `.github/workflows/tests.yml` при push и pull request в `main`.
+
 ## Архитектура
 
 Порядок инициализации Autoload:
