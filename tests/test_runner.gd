@@ -146,6 +146,7 @@ func _test_scene_switch() -> void:
 	var loaded_main: bool = await SceneManager.change_scene_async(ProjectPaths.DEMO_MAIN_SCENE)
 	_check("scene_switch_main", loaded_main)
 	_check("scene_path_main", SceneManager.get_current_scene_path() == ProjectPaths.DEMO_MAIN_SCENE)
+	_check("ui_modal_after_scene_switch", UIManager.get_status()["registered"].has(&"demo_modal"))
 	var missing: bool = await SceneManager.change_scene_async("res://scenes/development/missing.tscn")
 	_check("scene_missing_handled", not missing)
 

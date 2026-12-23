@@ -153,8 +153,8 @@
 
 | Метод | Описание |
 | --- | --- |
-| `register_screen(screen)` | Зарегистрировать `UIScreen`. |
-| `unregister_screen(screen_id)` | Снять экран с регистрации. |
+| `register_screen(screen)` | Зарегистрировать `UIScreen`. Повторная регистрация освобождает предыдущий экземпляр. |
+| `unregister_screen(screen_id)` | Снять экран с регистрации и освободить его узел. |
 | `open_screen(screen_id, exclusive = true)` | Открыть экран. |
 | `close_screen(screen_id)` | Закрыть экран. |
 | `switch_screen(from_id, to_id)` | Переключить экраны. |
@@ -195,5 +195,7 @@
 ## AppConfig
 
 Ресурс запуска: `start_scene_path`, `save_slot_count`, `default_locale`, `use_scene_transitions`.
+`default_locale` используется, если в настройках ещё нет сохранённого языка.
+Загрузка: `AppConfig.load_project_config()`.
 
 Файл по умолчанию: `res://core/resources/default_app_config.tres`.

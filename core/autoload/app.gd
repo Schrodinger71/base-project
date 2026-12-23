@@ -131,11 +131,9 @@ func get_manager_status() -> Dictionary:
 
 
 func _load_config() -> void:
-	if ResourceLoader.exists(ProjectPaths.APP_CONFIG):
-		_config = load(ProjectPaths.APP_CONFIG) as AppConfig
-	if _config == null:
+	_config = AppConfig.load_project_config()
+	if not ResourceLoader.exists(ProjectPaths.APP_CONFIG):
 		Log.warning("Конфигурация приложения не найдена, создана конфигурация по умолчанию", "App")
-		_config = AppConfig.new()
 	SaveManager.configure(_config.save_slot_count)
 	SceneManager.set_transition_enabled(_config.use_scene_transitions)
 

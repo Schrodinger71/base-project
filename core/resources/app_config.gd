@@ -15,3 +15,12 @@ extends Resource
 
 ## Включать плавный переход между сценами.
 @export var use_scene_transitions: bool = true
+
+
+## Загружает конфигурацию проекта или создаёт значения по умолчанию.
+static func load_project_config() -> AppConfig:
+	if ResourceLoader.exists(ProjectPaths.APP_CONFIG):
+		var config := load(ProjectPaths.APP_CONFIG) as AppConfig
+		if config != null:
+			return config
+	return AppConfig.new()

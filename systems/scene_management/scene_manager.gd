@@ -56,7 +56,8 @@ func is_loading() -> bool:
 	return _is_loading
 
 
-## Синхронно меняет сцену. Для тяжёлых сцен предпочтителен [method change_scene_async].
+## Меняет сцену, загружая ресурс в основном потоке. Нужен await.
+## Для тяжёлых сцен предпочтителен [method change_scene_async].
 func change_scene(scene_path: String) -> bool:
 	if not _begin_load(scene_path):
 		return false

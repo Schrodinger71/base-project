@@ -12,7 +12,7 @@ var _modal_stack: Array[StringName] = []
 func _ready() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	EventBus.scene_changed.connect(_on_scene_changed)
+	EventBus.scene_load_started.connect(_on_scene_load_started)
 	_initialized = true
 	Log.info("UIManager готов", "UIManager")
 
@@ -25,6 +25,13 @@ func register_screen(screen: UIScreen) -> void:
 	if screen.screen_id == &"":
 		Log.warning("Экран без screen_id не зарегистрирован: %s" % screen.name, "UIManager")
 		return
+	if _screens.has(screen.screen_id):
+		var previous: UIScreen = _screens[screen.screen_id]
+		if previous != screen:
+			if previous.is_open():
+				close_screen(screen.screen_id)
+			_screens.erase(screen.screen_id)
+			_free_screen(previous)
 	_screens[screen.screen_id] = screen
 	if screen.get_parent() != self:
 		if screen.get_parent() != null:
@@ -32,7 +39,7 @@ func register_screen(screen: UIScreen) -> void:
 		add_child(screen)
 
 
-## Снимает экран с регистрации.
+## Снимает экран с регистрации и освобождает его узел.
 func unregister_screen(screen_id: StringName) -> void:
 	if not _screens.has(screen_id):
 		return
@@ -40,6 +47,7 @@ func unregister_screen(screen_id: StringName) -> void:
 	if screen.is_open():
 		close_screen(screen_id)
 	_screens.erase(screen_id)
+	_free_screen(screen)
 
 
 ## Открывает экран. При exclusive закрывает остальные обычные экраны.
@@ -133,7 +141,16 @@ func _get_screen(screen_id: StringName) -> UIScreen:
 	return _screens[screen_id]
 
 
-func _on_scene_changed(_scene_path: String) -> void:
-	# Экраны принадлежат UIManager и переживают смену сцены, поэтому закрываем их явно.
+func _on_scene_load_started(_scene_path: String) -> void:
+	# Новая сцена регистрирует свои экраны в _ready, поэтому старые нужно снять до смены сцены.
 	close_all()
+	for screen_id: StringName in _screens.keys():
+		_free_screen(_screens[screen_id])
 	_screens.clear()
+	_open_order.clear()
+	_modal_stack.clear()
+
+
+func _free_screen(screen: UIScreen) -> void:
+	if screen != null and is_instance_valid(screen):
+		screen.queue_free()

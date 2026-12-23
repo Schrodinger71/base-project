@@ -139,7 +139,7 @@ func get_status() -> Dictionary:
 		"initialized": _initialized,
 		"file": ProjectPaths.SETTINGS_FILE,
 		"fullscreen": get_value(SECTION_DISPLAY, KEY_FULLSCREEN, false),
-		"locale": get_value(SECTION_LOCALIZATION, KEY_LOCALE, "ru"),
+		"locale": get_value(SECTION_LOCALIZATION, KEY_LOCALE, AppConfig.load_project_config().default_locale),
 		"master_volume": get_value(SECTION_AUDIO, KEY_MASTER_VOLUME, DEFAULT_VOLUME),
 	}
 
@@ -162,7 +162,7 @@ func _build_defaults() -> void:
 			KEY_MSAA_3D: Viewport.MSAA_DISABLED,
 		},
 		SECTION_LOCALIZATION: {
-			KEY_LOCALE: "ru",
+			KEY_LOCALE: AppConfig.load_project_config().default_locale,
 		},
 		SECTION_CUSTOM: {},
 	}

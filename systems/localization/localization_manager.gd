@@ -12,7 +12,7 @@ func _ready() -> void:
 	var saved_locale: String = str(SettingsManager.get_value(
 		SettingsManager.SECTION_LOCALIZATION,
 		SettingsManager.KEY_LOCALE,
-		"ru"
+		_default_locale()
 	))
 	set_locale(saved_locale, false)
 	_initialized = true
@@ -96,6 +96,14 @@ func _on_settings_changed(section: String, key: String, value: Variant) -> void:
 		var saved_locale: String = str(SettingsManager.get_value(
 			SettingsManager.SECTION_LOCALIZATION,
 			SettingsManager.KEY_LOCALE,
-			"ru"
+			_default_locale()
 		))
 		set_locale(saved_locale, false)
+
+
+## Возвращает язык из AppConfig, если он задан.
+func _default_locale() -> String:
+	var locale: String = AppConfig.load_project_config().default_locale
+	if locale.is_empty():
+		return "ru"
+	return locale
